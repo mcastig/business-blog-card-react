@@ -1,0 +1,140 @@
+/* ── Card shell ──────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+/* ── Hero image area ─────────────────────────────────────────── */
+.card__hero {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.card__hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.card__wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Content body ────────────────────────────────────────────── */
+.card__body {
+  padding: 10px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Title ───────────────────────────────────────────────────── */
+.card__title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--title-color);
+  margin: 0;
+}
+
+/* ── Description ─────────────────────────────────────────────── */
+.card__description {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--body-color);
+  margin: 0;
+}
+
+/* ── Author row ──────────────────────────────────────────────── */
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  margin-left: -32px;
+  margin-right: -32px;
+  padding-top: 16px;
+  padding-left: 32px;
+  padding-right: 32px;
+  border-top: 2px solid var(--divider-color);
+}
+
+.card__avatar-wrap {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--avatar-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 5px solid var(--avatar-border);
+}
+
+.card__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.card__author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card__author-name {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--author-name-color);
+  line-height: 1.3;
+}
+
+.card__author-role {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--author-role-color);
+  line-height: 1.2;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card {
+    max-width: 100%;
+  }
+
+  .card__hero {
+    height: 220px;
+  }
+
+  .card__body {
+    padding: 24px 20px 28px;
+  }
+
+  .card__author {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

@@ -1,0 +1,45 @@
+:root {
+  --page-bg: #eef1f6;
+  --card-bg: #ffffff;
+  --title-color: #1a1b2e;
+  --body-color: #6b7280;
+  --author-name-color: #1a1b2e;
+  --author-role-color: #4A5567;
+  --avatar-bg: #f5c6c6;
+  --avatar-border: #F2F5F9;
+  --divider-color: #F2F5F9;
+  --card-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 10px 32px -4px rgba(0, 0, 0, 0.12);
+  --card-radius: 16px;
+
+  --font-body: 'Lato', sans-serif;
+  --font-title: 'Poppins', sans-serif;
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-color);
+  background: var(--page-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+}
