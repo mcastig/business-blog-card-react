@@ -14,21 +14,45 @@ npm run test:run      # Run tests once — use for CI
 npm run test:coverage # Run tests and emit coverage report to coverage/
 ```
 
-## Testing
-
-Tests use **Vitest** + **React Testing Library** + **jsdom**. Each source file has a co-located `*.test.tsx` sibling. Setup is in `src/test/setup.ts` (imports `@testing-library/jest-dom`).
-
-Coverage is collected via V8 (`@vitest/coverage-v8`). Thresholds are enforced at **80%** for all four metrics. The HTML report is written to `coverage/` (gitignored). Configuration lives in the `test.coverage` block of `vite.config.ts`.
-
 ## Architecture
 
-This is a single-page React 19 app built with Vite 8 and TypeScript. The entire UI lives in `src/App.tsx` with styles split between:
+This is a single-page React 19 app built with Vite 8 and TypeScript. The component tree is minimal:
 
-- `src/index.css` — global reset, CSS custom properties (design tokens), and base typography. Supports light/dark via `prefers-color-scheme`. The root container is fixed at `1126px` max-width with inline borders.
-- `src/App.css` — component-level styles scoped to the layout sections defined in `App.tsx`.
+- `src/main.tsx` — entry point, mounts `<App />` inside `<StrictMode>`
+- `src/App.tsx` — root component, defines static card data and renders `<BlogCard />`
+- `src/BlogCard.tsx` — reusable blog/business card component (hero image, title, description, author row)
 
-CSS custom properties (`--accent`, `--border`, `--text`, etc.) are the design token system — all colors and shadows should reference these variables rather than hard-coded values.
+Styles are split by scope:
 
-Static assets served from `public/` (`favicon.svg`, `icons.svg`) use SVG sprite technique: icons are referenced via `<use href="/icons.svg#icon-name">`. Image assets imported into components live in `src/assets/`.
+- `src/index.css` — global reset, CSS custom properties (design tokens), and base typography
+- `src/App.css` — page layout (centers the card on screen)
+- `src/BlogCard.css` — card component styles; uses BEM-style class names (`card__hero`, `card__body`, etc.)
 
-ESLint is configured with `typescript-eslint`, `eslint-plugin-react-hooks`, and `eslint-plugin-react-refresh`. The current config uses `tseslint.configs.recommended` (not type-checked). To enable stricter type-aware rules, switch to `tseslint.configs.recommendedTypeChecked` and add `parserOptions.project` pointing to both tsconfig files (see README for the snippet).
+CSS custom properties are the design token system — all colors and shadows must reference these variables rather than hard-coded values. Key tokens: `--card-bg`, `--page-bg`, `--title-color`, `--body-color`, `--avatar-border`, `--divider-color`, `--card-shadow`, `--card-radius`, `--font-body`, `--font-title`.
+
+Static assets served from `public/` (`favicon.svg`, `icons.svg`) use the SVG sprite technique: icons are referenced via `<use href="/icons.svg#icon-name">`. Image assets imported by components live in `src/assets/`.
+
+## Testing
+
+Tests use **Vitest** + **React Testing Library** + **jsdom**. Each source file has a co-located `*.test.tsx` sibling. The global test setup lives in `src/test/setup.ts` (imports `@testing-library/jest-dom` to extend `expect`).
+
+Coverage is collected via V8 (`@vitest/coverage-v8`). Thresholds are enforced at **80%** across statements, branches, functions, and lines. The HTML report is written to `coverage/` (gitignored). All configuration lives in the `test` block of `vite.config.ts`.
+
+**Important:** `vite.config.ts` must import `defineConfig` from `vitest/config`, not `vite`. The Vitest package re-exports Vite's `defineConfig` with the `test` field included in the type — using the plain Vite import causes a TS2769 type error in CI.
+
+## Deployment
+
+The app is deployed to GitHub Pages at **https://mcastig.github.io/business-blog-card-react/**.
+
+The workflow lives in `.github/workflows/deploy.yml` and runs on every push to `main`:
+
+1. `npm ci` — clean install
+2. `npm run test:run` — tests must pass before deploy proceeds
+3. `npm run build` — outputs to `dist/`
+4. Uploads `dist/` as a Pages artifact and deploys via `actions/deploy-pages`
+
+`vite.config.ts` sets `base: '/business-blog-card-react/'` so all built asset paths resolve correctly under the Pages subdomain.
+
+## ESLint
+
+Configured with `typescript-eslint`, `eslint-plugin-react-hooks`, and `eslint-plugin-react-refresh` using `tseslint.configs.recommended` (not type-checked). To enable stricter type-aware rules, switch to `tseslint.configs.recommendedTypeChecked` and add `parserOptions.project` pointing to both tsconfig files (see README for the snippet).
