@@ -2,6 +2,8 @@
 
 A single-page React 19 app that renders a polished blog/business card component. Built with Vite, TypeScript, and plain CSS custom properties.
 
+**Live demo:** https://mcastig.github.io/business-blog-card-react/
+
 ## Tech stack
 
 | Layer | Tool |
